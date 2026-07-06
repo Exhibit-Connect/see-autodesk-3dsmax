@@ -94,6 +94,9 @@ SPECIALTY_TOOL_MODULES = (
     "scattering",
     "state_sets",
     "tyflow",
+    "vray_lights",
+    "vray_ops",
+    "vray_render",
     "wire_params",
 )
 

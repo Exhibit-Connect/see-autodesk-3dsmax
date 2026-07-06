@@ -57,6 +57,22 @@ _SUGGESTION_RULES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
      ("assign_controller", "inspect_controller")),
     (re.compile(r"\bparamWire\.connect\b|\bparamwire\.disconnect\b", re.IGNORECASE),
      ("wire_params", "unwire_params")),
+    (re.compile(r"\bVRayLight\b|\bVRaySun\b|\bVRayIES\b", re.IGNORECASE),
+     ("create_vray_light", "set_vray_light")),
+    (re.compile(r"\bVRaySky\b|\bVRayHDRI\b|\bVRayBitmap\b", re.IGNORECASE),
+     ("setup_vray_dome_environment",)),
+    (re.compile(r"\bVRayPhysicalCamera\b", re.IGNORECASE),
+     ("create_vray_camera", "set_vray_camera_exposure")),
+    (re.compile(r"\brenderers\.(current|production)\s*=", re.IGNORECASE),
+     ("set_renderer",)),
+    (re.compile(r"\brenderers\.current\.\w+\s*=", re.IGNORECASE),
+     ("vray_set_settings", "vray_get_settings")),
+    (re.compile(r"\bvfbControl\b", re.IGNORECASE),
+     ("render_vray_frame",)),
+    (re.compile(r"\bvrayMeshExport\b|\bVRayProxy\b", re.IGNORECASE),
+     ("export_vray_proxy", "import_vray_proxy")),
+    (re.compile(r"\bGetCurRenderElementMgr\b|\bAddRenderElement\b", re.IGNORECASE),
+     ("vray_render_elements",)),
 )
 
 
