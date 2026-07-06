@@ -104,6 +104,14 @@ Debugging:
 - `manage_scene` (hold/fetch/reset/save/info)
 - `get_state_sets`, `get_camera_sequence`
 
+### V-Ray (this fork)
+- Status/switch: `vray_status` (run before render work), `set_renderer`
+- Generic settings (values as 3ds Max value text, e.g. `0.01`, `true`): `vray_get_settings`, `vray_set_settings`, `vray_node_properties`
+- Lights: `create_vray_light` (plane/sphere/disc/dome/mesh/sun/ies), `set_vray_light`, `setup_vray_dome_environment` (dome + HDRI)
+- Camera: `create_vray_camera`, `set_vray_camera_exposure`
+- Render: `set_vray_render_settings`, `apply_vray_quality_preset` (draft/production), `vray_render_elements`, `render_vray_frame` (runs a real render)
+- Proxies: `export_vray_proxy`, `import_vray_proxy`
+
 ## When to Use `execute_maxscript`
 
 **Almost never.** Only when there is genuinely no dedicated tool:
