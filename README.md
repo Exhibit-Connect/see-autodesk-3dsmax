@@ -1,3 +1,41 @@
+# see-autodesk-3dsmax
+
+> **Southeast Exhibits fork** of [3dsmax-mcp](https://github.com/cl0nazepamm/3dsmax-mcp),
+> extended with full **V-Ray workflow support** for booth designers (V-Ray lights,
+> cameras, render settings, render elements, proxies, and V-Ray frame buffer
+> capture). This fork tracks upstream `3dsmax-mcp` — see
+> [docs/UPSTREAM.md](docs/UPSTREAM.md) for the sync procedure. All original
+> attribution, documentation, and the MIT license are preserved below.
+
+**What this is:** a connector that lets the Claude desktop app see and drive
+Autodesk 3ds Max — and, in this fork, the full V-Ray pipeline — through plain
+conversation. Designers chat; Claude inspects the scene, builds lights and
+materials, changes render settings, renders through V-Ray, and shows the
+result.
+
+**Who it's for:** Southeast Exhibits booth designers (expert in Max/V-Ray,
+non-technical) and the admin who installs it for them.
+
+| If you are… | Start here |
+|---|---|
+| A **designer** using Claude with 3ds Max | [docs/DESIGNER-GUIDE.md](docs/DESIGNER-GUIDE.md) — what it can do, example prompts, troubleshooting |
+| The **admin** installing or updating machines | [docs/SETUP-ADMIN.md](docs/SETUP-ADMIN.md) — install, smoke test, update, uninstall |
+| **Validating** a new install or Max/V-Ray version | [docs/VALIDATION.md](docs/VALIDATION.md) — ordered live-machine test checklist |
+
+**Version support:** 3ds Max **2023–2027** via the native bridge (unchanged
+from upstream); V-Ray **5/6/7** are detected at runtime — no version is
+assumed. 3ds Max **2022 and older**: the MAXScript/TCP fallback may work but
+is **untested** in this fork.
+
+Claude's operating instructions for this connector live in
+[CLAUDE.md](CLAUDE.md).
+
+---
+
+*Everything below this line is the original upstream documentation
+([cl0nazepamm/3dsmax-mcp](https://github.com/cl0nazepamm/3dsmax-mcp), MIT),
+kept intact with attribution.*
+
 # 3dsmax-mcp
 
 <p align="left">
