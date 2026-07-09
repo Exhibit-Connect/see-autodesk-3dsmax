@@ -20,6 +20,7 @@ non-technical) and the admin who installs it for them.
 |---|---|
 | A **designer** using Claude with 3ds Max | [docs/DESIGNER-GUIDE.md](docs/DESIGNER-GUIDE.md) — what it can do, example prompts, troubleshooting |
 | The **admin** installing or updating machines | [docs/SETUP-ADMIN.md](docs/SETUP-ADMIN.md) — install, smoke test, update, uninstall |
+| **Handing off** a machine to a designer | [docs/HANDOFF-PROMPTS.md](docs/HANDOFF-PROMPTS.md) — copy-paste prompts for first-time setup and first-session testing |
 | **Validating** a new install or Max/V-Ray version | [docs/VALIDATION.md](docs/VALIDATION.md) — ordered live-machine test checklist |
 
 **Version support:** 3ds Max **2023–2027** via the native bridge (unchanged
