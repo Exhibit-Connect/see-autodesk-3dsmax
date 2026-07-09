@@ -43,12 +43,44 @@ Open PowerShell:
 git clone https://github.com/Exhibit-Connect/see-autodesk-3dsmax.git
 cd see-autodesk-3dsmax
 uv sync
-uv run python install.py
 ```
 
 Pick a stable folder (e.g. `C:\Tools\see-autodesk-3dsmax`) — the Claude
 Desktop registration points at this folder by absolute path, so don't move
 it afterwards (if you must, re-run `install.py` from the new location).
+
+### Health check (right after `uv sync`, before the installer)
+
+Run the server once from the repo folder, the same way Claude Desktop will
+launch it:
+
+```powershell
+uv run --directory . 3dsmax-mcp
+```
+
+- **Healthy:** the process starts and sits there waiting for a client
+  (Ctrl+C to stop it), **or** it errors about Windows pipes / 3ds Max not
+  running. Either way, move on to the installer.
+- **Failure to catch:** `ModuleNotFoundError: No module named 'src'`.
+  Cause: `uv sync` installs this repo in editable mode via a `.pth` file
+  in the venv's site-packages (`_editable_impl_3dsmax_mcp.pth`), and that
+  file can be written with the **hidden** attribute set — Python 3.13+
+  silently ignores hidden `.pth` files (a CPython security feature; it
+  applies to both Windows `FILE_ATTRIBUTE_HIDDEN` and macOS `UF_HIDDEN`).
+  Fix: clear the hidden attribute, then rerun the check:
+
+  ```powershell
+  attrib -h .venv\Lib\site-packages\_editable_impl_3dsmax_mcp.pth
+  ```
+
+  Don't skip this check — left broken, this surfaces much later (and
+  confusingly) as "Claude Desktop can't see the connector".
+
+### Run the installer
+
+```powershell
+uv run python install.py
+```
 
 The installer (`install.py`) does five things, in order:
 
@@ -76,6 +108,13 @@ found). If a designer actively uses two Max versions, run
 time. Steps 1, 4, and 5 are repeat-safe.
 
 ## Registering with Claude Desktop
+
+> **Note — the installer registers everywhere.** `install.py`
+> auto-registers the server with **every** AI agent tool it finds on the
+> machine: Claude Desktop, the Claude Code CLI, Codex, Cursor, and Gemini.
+> On designer machines the recommendation is to register **only the Claude
+> desktop app** — decline/skip the others, and remove any entries it added
+> to the other tools' configs.
 
 Upstream claims auto-registration. Reading the installer source, what it
 actually does:
